@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 180" role="img" aria-labelledby="title desc">
+<title id="title">Common Ground — Thailand business programme</title>
+<desc id="desc">Two offset open frames share one central space, followed by the Common Ground wordmark.</desc>
+<g fill="none" stroke="#153F49" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter">
+<path d="M80 34H24v84h84V62"/><path d="M80 62h56v84H52v-28"/>
+</g>
+<path d="M58 68h44v44H58z" fill="#153F49"/>
+<g fill="#153F49" font-family="'Avenir Next', Avenir, Arial, sans-serif" font-weight="600" font-size="44" letter-spacing="-1.5">
+<text x="169" y="78">Common</text><text x="169" y="125">Ground</text>
+</g>
+</svg>

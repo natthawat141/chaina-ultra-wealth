@@ -1,0 +1,6 @@
+interface:
+  display_name: "ChinThai Luxury Identity"
+  short_description: "Reuse the approved TP monogram and visual identity"
+
+policy:
+  allow_implicit_invocation: false

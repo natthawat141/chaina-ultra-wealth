@@ -1,0 +1,26 @@
+const{chromium}=require('/Users/macarthur/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const fs=require('node:fs');
+const path=require('node:path');
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
+ const page=await browser.newPage({viewport:{width:1600,height:900},deviceScaleFactor:1});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('requestfailed',r=>errors.push(r.url()));
+ page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
+ page.on('response',response=>{if(response.status()>=400)errors.push(`${response.status()} ${response.url()}`);});
+ await page.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:8765/',{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
+ const checks={desktopImageLoaded:await page.locator('.scene-image').evaluate(i=>i.complete&&i.naturalWidth>0),desktopOverflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)};
+ await page.screenshot({path:path.join(__dirname,'preview-desktop.png')});
+ await page.locator('.discover').click();checks.dialogOpens=await page.locator('dialog').evaluate(d=>d.open);
+ await page.keyboard.press('Escape');checks.escapeCloses=await page.locator('dialog').evaluate(d=>!d.open);
+ await page.locator('.motion-toggle').click();checks.pauseWorks=await page.locator('.hero').evaluate(h=>h.classList.contains('paused'));
+ await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(__dirname,'preview-mobile.png')});
+ checks.mobileOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+ await page.locator('.menu-toggle').click();checks.mobileMenuOpens=await page.locator('.panel-menu').isVisible();
+ await page.locator('.panel-menu [data-panel="experience"]').click();checks.menuNavigationWorks=await page.locator('#panel-title').textContent()==='Dolor sit amet';
+ await page.keyboard.press('Escape');
+ await page.emulateMedia({reducedMotion:'reduce'});checks.reducedMotion=await page.locator('.scene-image').evaluate(i=>getComputedStyle(i).animationName==='none');
+ checks.errors=errors;
+ const passed=checks.desktopImageLoaded&&!checks.desktopOverflow&&checks.dialogOpens&&checks.escapeCloses&&checks.pauseWorks&&!checks.mobileOverflow&&checks.mobileMenuOpens&&checks.menuNavigationWorks&&checks.reducedMotion&&!errors.length;
+ fs.writeFileSync(path.join(__dirname,'verification.json'),JSON.stringify({passed,...checks},null,2));
+ console.log(JSON.stringify({passed,...checks},null,2));await browser.close();if(!passed)process.exitCode=1;
+})();

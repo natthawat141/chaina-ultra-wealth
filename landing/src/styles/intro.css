@@ -1,0 +1,173 @@
+.entry-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--porcelain);
+  display: grid;
+  place-items: center;
+}
+.intro-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.1%;
+  background: var(--wine);
+  overflow: hidden;
+  will-change: transform;
+  transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.intro-leaf-left {
+  left: 0;
+}
+.intro-leaf-right {
+  right: 0;
+}
+.intro-leaf img {
+  position: absolute;
+  width: clamp(620px, 66vw, 1100px);
+  height: auto;
+  opacity: 0.14;
+  pointer-events: none;
+}
+.intro-leaf-left img {
+  left: -49%;
+  top: -36%;
+  transform: rotate(-17deg);
+}
+.intro-leaf-right img {
+  right: -49%;
+  bottom: -36%;
+  transform: rotate(17deg);
+}
+.intro-signature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+  text-align: center;
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s ease;
+}
+.intro-monogram {
+  width: 84px;
+  height: 87px;
+  animation: intro-emerge 0.9s ease both;
+}
+.intro-wordmark {
+  font:
+    400 clamp(28px, 3.1vw, 46px)/1.25 Privé,
+    Georgia,
+    serif;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  padding-left: 0.17em;
+  margin-top: 32px;
+  white-space: nowrap;
+  animation: intro-emerge 1s 0.16s both;
+}
+.intro-rule {
+  display: block;
+  width: 92px;
+  height: 1px;
+  background: #d3bd9b8c;
+  margin-top: 34px;
+  transform-origin: center;
+  animation: intro-line 1.1s 0.4s both;
+}
+.intro-context {
+  font:
+    400 14px/1.8 ThaiUI,
+    sans-serif;
+  color: #f3efe8c9;
+  margin-top: 24px;
+  animation: intro-emerge 0.8s 0.3s both;
+}
+.entry-intro.is-leaving {
+  pointer-events: none;
+}
+.is-leaving .intro-signature {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+.is-leaving .intro-leaf-left {
+  transform: translateX(-100%);
+}
+.is-leaving .intro-leaf-right {
+  transform: translateX(100%);
+}
+@keyframes intro-emerge {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    translate: 0 0;
+  }
+}
+@keyframes intro-line {
+  from {
+    opacity: 0;
+    scale: 0 1;
+  }
+  to {
+    opacity: 1;
+    scale: 1 1;
+  }
+}
+@media (max-width: 760px) {
+  .intro-monogram {
+    width: 69px;
+    height: 72px;
+  }
+  .intro-wordmark {
+    font-size: clamp(22px, 6.5vw, 31px);
+    letter-spacing: 0.12em;
+    padding-left: 0.12em;
+    margin-top: 27px;
+  }
+  .intro-rule {
+    width: 70px;
+    margin-top: 28px;
+  }
+  .intro-leaf-left img {
+    width: 720px;
+    left: -490px;
+    top: -235px;
+    opacity: 0.13;
+  }
+  .intro-leaf-right img {
+    width: 720px;
+    right: -490px;
+    bottom: -235px;
+    opacity: 0.13;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entry-intro {
+    display: none;
+  }
+  .intro-signature,
+  .intro-context,
+  .intro-monogram,
+  .intro-wordmark,
+  .intro-rule {
+    animation: none;
+  }
+  .intro-leaf {
+    transition: none;
+  }
+}
+@media (max-width: 760px) {
+  .intro-wordmark {
+    font-size: clamp(25px, 7vw, 32px);
+    line-height: 1.5;
+    white-space: normal;
+  }
+}

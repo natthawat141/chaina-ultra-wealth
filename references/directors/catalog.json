@@ -1,0 +1,23 @@
+[
+  {
+    "name": "ดร. อมร มีมะโน",
+    "original": "references/directors/originals/amorn.png",
+    "source": "/var/folders/y7/l18sfz0x71jgn4zyw9b0cckw0000gn/T/codex-clipboard-6ad5e5bc-9fe5-49fd-b2cf-a10f2eda7c0c.png",
+    "sha256": "110cbeb75709e3eaf901b77dfb1e85aae1f2ac9949f54cb766515f288af0a2e3",
+    "identity_source": "User supplied mapping"
+  },
+  {
+    "name": "ปิยพันธ์ วงศ์ยะรา",
+    "original": "references/directors/originals/piyaphan.png",
+    "source": "/var/folders/y7/l18sfz0x71jgn4zyw9b0cckw0000gn/T/codex-clipboard-1fd425c2-3010-4270-ab65-0a996a416ca1.png",
+    "sha256": "eed721c643065ee9435d9169eaf06cf8b97ec44bcd80d0bb330a2e253d6f933b",
+    "identity_source": "User supplied mapping"
+  },
+  {
+    "name": "วิเชฐ ตันติวานิช",
+    "original": "references/directors/originals/wichet.png",
+    "source": "/var/folders/y7/l18sfz0x71jgn4zyw9b0cckw0000gn/T/codex-clipboard-23acc0c6-7240-436a-a671-7d34beb35b16.png",
+    "sha256": "d5550229a6d991712b4eb7671697509444e9a58dcf897e6586fd2aed0e093813",
+    "identity_source": "User supplied mapping"
+  }
+]

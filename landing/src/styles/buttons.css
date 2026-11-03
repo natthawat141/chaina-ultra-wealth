@@ -1,0 +1,141 @@
+.application-button {
+  appearance: none;
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: center;
+  min-height: 50px;
+  border: 1px solid #f3efe84d;
+  border-radius: 0;
+  padding: 10px 19px 10px 21px;
+  background: transparent;
+  color: var(--porcelain);
+  cursor: pointer;
+  text-shadow: 0 1px 10px #160f1540;
+  transition:
+    background-color 350ms,
+    border-color 350ms,
+    transform 180ms,
+    top 600ms var(--header-ease, ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.application-button::before {
+  content: "";
+  position: absolute;
+  inset: -40% 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 25%,
+    #f3efe81c 50%,
+    transparent 75%
+  );
+  transform: translateX(-125%);
+  transition: transform 850ms cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+.application-button-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--porcelain);
+  stroke-width: 1;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0.85;
+  transition: stroke-dashoffset 850ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.application-button-label {
+  position: relative;
+}
+.application-button-arrow {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 18px;
+  border-left: 1px solid #f3efe83d;
+  padding-left: 13px;
+}
+.application-button-arrow > span {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 18px;
+  overflow: hidden;
+}
+.application-button-arrow .interface-icon {
+  position: absolute;
+  inset: 0;
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.2;
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.application-button-arrow .interface-icon:last-child {
+  transform: translate(-110%, 110%);
+}
+.application-button:is(:hover, :focus-visible) {
+  background-color: #f3efe80a;
+  border-color: #f3efe829;
+}
+.application-button:is(:hover, :focus-visible)::before {
+  transform: translateX(125%);
+}
+.application-button:is(:hover, :focus-visible) .application-button-frame {
+  stroke-dashoffset: 0;
+}
+.application-button:is(:hover, :focus-visible) .interface-icon:first-child {
+  transform: translate(110%, -110%);
+}
+.application-button:is(:hover, :focus-visible) .interface-icon:last-child {
+  transform: translate(0, 0);
+}
+.application-button:active {
+  transform: translateY(1px);
+  background-color: #f3efe819;
+}
+.application-button:focus-visible {
+  outline: 1px solid var(--porcelain);
+  outline-offset: 5px;
+}
+.motion-paused
+  :is(
+    .application-button,
+    .application-button-frame,
+    .application-button-arrow .interface-icon
+  ),
+.motion-paused .application-button::before {
+  transition: none;
+}
+.motion-paused .application-button::before {
+  display: none;
+}
+.motion-paused .application-button:active {
+  transform: none;
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .application-button {
+    padding-inline: 12px;
+    gap: 10px;
+  }
+  .application-button-arrow {
+    width: 26px;
+    padding-left: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .application-button,
+  .application-button::before,
+  .application-button-frame,
+  .application-button-arrow .interface-icon {
+    transition: none;
+  }
+  .application-button::before {
+    display: none;
+  }
+  .application-button:active {
+    transform: none;
+  }
+}

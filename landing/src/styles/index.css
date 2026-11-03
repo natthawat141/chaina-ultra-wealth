@@ -1,0 +1,17 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./base.css" layer(components);
+@import "./navigation.css" layer(components);
+@import "./programme.css" layer(components);
+@import "./intro.css" layer(components);
+@import "./applications.css" layer(components);
+@import "./buttons.css" layer(components);
+@import "./gallery.css" layer(components);
+
+@theme {
+  --color-wine: #4b1828;
+  --color-porcelain: #f3efe8;
+  --font-editorial: ThaiEditorial, serif;
+  --font-body: ThaiUI, sans-serif;
+}

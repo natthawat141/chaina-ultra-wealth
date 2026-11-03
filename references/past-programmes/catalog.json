@@ -1,0 +1,74 @@
+[
+  {
+    "name": "01-scaler-group",
+    "caption": "2morrow Scaler — ภาพหมู่จากหลักสูตรเดิม",
+    "selection": "archive",
+    "original": "originals/01-scaler-group.png",
+    "source_filename": "codex-clipboard-7592bc67-4430-4c32-9902-e505095bb8d4.png",
+    "sha256": "e181f8c96e529a34596b77116361ee5e874309f6450ad4dfee78646c9b568529",
+    "web_asset": "../../landing/assets/past-programmes/01-scaler-group.webp"
+  },
+  {
+    "name": "02-scaler-directors-talk",
+    "caption": "2morrow Scaler — บรรยากาศ Directors’ Talk",
+    "selection": "archive",
+    "original": "originals/02-scaler-directors-talk.png",
+    "source_filename": "codex-clipboard-34bf9028-a569-4c82-9ec4-d1a30ac59dcc.png",
+    "sha256": "311301a16d81c4f9b3d8e50dec8c951831a831238bb6a9becc9def82759d0c8f",
+    "web_asset": "../../landing/assets/past-programmes/02-scaler-directors-talk.webp"
+  },
+  {
+    "name": "03-scaler-discussion",
+    "caption": "2morrow Scaler — บรรยากาศการแลกเปลี่ยนในห้องเรียน",
+    "selection": "selected",
+    "original": "originals/03-scaler-discussion.png",
+    "source_filename": "codex-clipboard-c1773985-876c-43c0-9a0f-73896178836c.png",
+    "sha256": "92d56fce7fccd64f91de0e2fe82b2176d3e96668f85010f975add834746c5915",
+    "web_asset": "../../landing/assets/past-programmes/03-scaler-discussion.webp"
+  },
+  {
+    "name": "04-scaler-participation",
+    "caption": "2morrow Scaler — การมีส่วนร่วมและกิจกรรมในห้องเรียน",
+    "selection": "selected",
+    "original": "originals/04-scaler-participation.png",
+    "source_filename": "codex-clipboard-fe5c6f0d-9f31-4fe4-b94b-1d905f8602e5.png",
+    "sha256": "c7baa5ee27ec0d626fb003ff17ec306f11cb972df4798aa2f699b84ada03e12f",
+    "web_asset": "../../landing/assets/past-programmes/04-scaler-participation.webp"
+  },
+  {
+    "name": "05-scaler-cohort",
+    "caption": "2morrow Scaler — ภาพผู้เข้าร่วมหลักสูตรเดิม",
+    "selection": "archive",
+    "original": "originals/05-scaler-cohort.png",
+    "source_filename": "codex-clipboard-243f0a8e-15c7-468a-b73f-fa1c1023f10b.png",
+    "sha256": "ce94118ce77fec493da89d5802fd566afe61992febcc3284270a6e69c6b42f83",
+    "web_asset": "../../landing/assets/past-programmes/05-scaler-cohort.webp"
+  },
+  {
+    "name": "06-scaler-speaker",
+    "caption": "2morrow Scaler — การบรรยายในหลักสูตรเดิม",
+    "selection": "archive",
+    "original": "originals/06-scaler-speaker.png",
+    "source_filename": "codex-clipboard-d077e88c-aeef-4d9f-9e70-cf6a8fa82f5c.png",
+    "sha256": "b485de16a52638d7022ea926895b126ac09c638d1a957ab6c1945c9105df12b5",
+    "web_asset": "../../landing/assets/past-programmes/06-scaler-speaker.webp"
+  },
+  {
+    "name": "07-bullmoon-exclusive-3",
+    "caption": "BullMoon Exclusive — สื่อประชาสัมพันธ์รุ่นก่อน",
+    "selection": "archive",
+    "original": "originals/07-bullmoon-exclusive-3.png",
+    "source_filename": "codex-clipboard-23f93f2d-a1dc-42fd-a1f6-f3d6c89f0b4e.png",
+    "sha256": "32e0405b0fcb75da08c87a8760746290407417530e31ade64690fff15c283f89",
+    "web_asset": "../../landing/assets/past-programmes/07-bullmoon-exclusive-3.webp"
+  },
+  {
+    "name": "08-bullmoon-exclusive",
+    "caption": "BullMoon Exclusive — สื่อประชาสัมพันธ์หลักสูตรเดิม",
+    "selection": "archive",
+    "original": "originals/08-bullmoon-exclusive.png",
+    "source_filename": "codex-clipboard-a5507fbc-770b-4fe6-a635-884a6537fc84.png",
+    "sha256": "64b98459a6d7ad0ec1d0beecaa677d8fade95400eec8dad060dd9bd13f6612c4",
+    "web_asset": "../../landing/assets/past-programmes/08-bullmoon-exclusive.webp"
+  }
+]

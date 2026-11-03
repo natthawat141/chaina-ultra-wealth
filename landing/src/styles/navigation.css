@@ -1,0 +1,688 @@
+@font-face {
+  font-family: Privé;
+  src: url("../../assets/fonts/cormorant-medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+
+.interface-icon {
+  width: 25px;
+  height: 25px;
+  flex: none;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.utility-button {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+}
+.masthead .menu-toggle {
+  display: grid;
+  position: absolute;
+  top: 34px;
+  left: 32px;
+  color: var(--porcelain);
+}
+.language-toggle {
+  position: absolute;
+  top: 34px;
+  left: 94px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #fff;
+}
+.utility-caption {
+  font:
+    500 12px/1 Arial,
+    sans-serif;
+  letter-spacing: 0.6px;
+}
+.panel .panel-close:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 0;
+  border-radius: 50%;
+}
+.masthead .utility-button {
+  filter: drop-shadow(0 1px 4px #17101566);
+}
+.masthead.is-scrolled .language-toggle {
+  top: 14px;
+}
+.masthead.is-scrolled .menu-toggle {
+  top: 14px;
+}
+.masthead .brand span {
+  font-weight: 500;
+}
+.masthead .enquire {
+  font-weight: 500;
+}
+.masthead {
+  --header-ease: cubic-bezier(0.22, 0.75, 0.25, 1);
+  isolation: isolate;
+  background: linear-gradient(180deg, #1d151b32, transparent);
+  transform: translateY(0);
+  transition:
+    transform 620ms var(--header-ease),
+    padding 600ms var(--header-ease),
+    box-shadow 600ms var(--header-ease);
+}
+.masthead::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--wine);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 600ms var(--header-ease);
+}
+.masthead.is-scrolled::after {
+  opacity: 0.97;
+}
+.masthead.is-concealed {
+  transform: translateY(calc(-100% - 2px));
+}
+.masthead .brand {
+  transition: gap 600ms var(--header-ease);
+}
+.masthead .brand img {
+  transition:
+    width 600ms var(--header-ease),
+    height 600ms var(--header-ease);
+}
+.masthead .brand span {
+  transition:
+    font-size 600ms var(--header-ease),
+    letter-spacing 600ms var(--header-ease);
+}
+.masthead .navigation {
+  transition: margin 600ms var(--header-ease);
+}
+.masthead :is(.language-toggle, .menu-toggle) {
+  transition: top 600ms var(--header-ease);
+}
+.motion-paused .masthead,
+.motion-paused .masthead::after,
+.motion-paused
+  .masthead
+  :is(
+    .brand,
+    .brand img,
+    .brand span,
+    .navigation,
+    .language-toggle,
+    .enquire
+  ) {
+  transition: none;
+}
+.panel .panel-close {
+  width: 44px;
+  height: 44px;
+  top: 12px;
+  right: 12px;
+}
+.panel .panel-close .interface-icon {
+  width: 25px;
+  height: 25px;
+  stroke-width: 1.65;
+}
+.navigation-open {
+  color-scheme: light;
+  color: var(--wine);
+  background: var(--porcelain);
+  border: 0;
+  padding: 0;
+  text-shadow: none;
+}
+.panel.navigation-open {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: clamp(360px, 34vw, 480px);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.panel.navigation-open[open] {
+  display: flex;
+  flex-direction: column;
+}
+.navigation-open::backdrop {
+  background: #170c135c;
+  backdrop-filter: blur(5px);
+}
+.menu-masthead {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: start;
+  padding: 18px 16px 17px;
+  min-height: 104px;
+  flex-shrink: 0;
+}
+.menu-language {
+  grid-column: 1;
+  grid-row: 1;
+}
+.panel.language-nav .menu-masthead {
+  min-height: 90px;
+  padding-bottom: 12px;
+}
+.panel.language-nav .menu-brand span {
+  font-size: 16px;
+  letter-spacing: 1.2px;
+}
+.panel.language-nav .menu-brand img {
+  width: 26px;
+  height: 28px;
+}
+.panel.language-nav :is(.panel-close, .menu-language) .interface-icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.3;
+}
+.panel.language-nav .language-nav-title {
+  text-align: center;
+  margin: 60px 32px 20px;
+  padding: 0;
+  font:
+    400 22px/1.6 ThaiEditorial,
+    serif;
+}
+.language-choice {
+  min-height: 72px;
+  color: #795d66;
+  background: transparent;
+  transition: color 300ms;
+}
+.language-choice[aria-pressed="true"] {
+  color: var(--wine);
+}
+.language-choice:is(:hover, :focus-visible) {
+  color: #6b2035;
+}
+.language-choice-text {
+  transform-origin: center;
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.language-choice-text::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+  transition:
+    width 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms;
+}
+.language-choice[aria-pressed="true"] .language-choice-text::after {
+  width: 28px;
+  opacity: 0.9;
+}
+.language-choice:is(:hover, :focus-visible) .language-choice-text {
+  transform: scale(1.045);
+}
+.language-choice:is(:hover, :focus-visible) .language-choice-text::after {
+  width: 100%;
+  opacity: 1;
+}
+.language-choice-code {
+  width: 58px;
+  font:
+    500 24px/1.3 Privé,
+    Georgia,
+    serif;
+}
+.language-choice-code.chinese-code {
+  font:
+    400 20px/1.4 "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+}
+.language-choice-label {
+  font:
+    400 15px/1.7 ThaiUI,
+    Arial,
+    "PingFang SC",
+    sans-serif;
+}
+.language-preview-note {
+  font-family: ThaiUI, sans-serif;
+}
+.menu-languages {
+  flex-shrink: 0;
+  padding: 24px 32px 36px;
+}
+.menu-languages .language-choice {
+  min-height: 44px;
+}
+.menu-languages .language-choice-code {
+  width: auto;
+  font-size: 18px;
+}
+.menu-languages .chinese-code {
+  font-size: 15px;
+}
+.menu-languages .language-preview-note {
+  margin-top: 18px;
+  font-size: 10px;
+  line-height: 1.8;
+}
+@media (max-width: 760px) {
+  .panel.language-nav .menu-brand span {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+  .panel.language-nav .language-nav-title {
+    margin-inline: 28px;
+    font-size: 20px;
+  }
+  .language-choice {
+    min-height: 64px;
+  }
+  .language-choice-code {
+    width: 52px;
+    font-size: 22px;
+  }
+  .language-choice-code.chinese-code {
+    font-size: 19px;
+  }
+  .language-choice-label {
+    font-size: 14px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .language-options {
+    gap: 16px;
+  }
+  .language-choice-text {
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .language-choice,
+  .language-choice-text,
+  .language-choice-text::after {
+    transition: none;
+  }
+  .language-choice:is(:hover, :focus-visible) .language-choice-text {
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 720px) {
+  .navigation-open .menu-masthead {
+    min-height: 104px;
+  }
+  .navigation-open .menu-body {
+    padding: 20px 28px;
+  }
+  .navigation-open .panel-menu button {
+    padding-block: 15px;
+  }
+  .menu-languages {
+    padding-top: 12px;
+    padding-bottom: 20px;
+  }
+}
+.menu-brand {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.menu-brand span {
+  font-size: 16px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.menu-brand img {
+  width: 30px;
+  height: 31px;
+  filter: brightness(0) saturate(100%) invert(12%) sepia(20%) saturate(2000%)
+    hue-rotate(296deg) brightness(85%);
+}
+.navigation-open .panel-close {
+  top: 18px;
+  right: 16px;
+}
+.menu-body {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 50px 40px 64px;
+}
+.navigation-open .panel-menu {
+  margin: 0;
+  width: 100%;
+}
+.navigation-open .panel-menu button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  padding: 21px 0;
+  font:
+    400 22px/1.65 ThaiUI,
+    "PingFang SC",
+    sans-serif;
+  text-align: center;
+}
+.navigation-open .panel-menu button > span {
+  position: relative;
+  transition:
+    color 350ms,
+    transform 350ms;
+}
+.navigation-open .panel-menu button > span::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.navigation-open .panel-menu button:is(:hover, :focus-visible) > span {
+  color: #752c43;
+  transform: scale(1.025);
+}
+.navigation-open .panel-menu button:is(:hover, :focus-visible) > span::after {
+  transform: scaleX(1);
+}
+.navigation-open .panel-menu .interface-icon {
+  position: absolute;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.25;
+  opacity: 0.4;
+}
+.navigation-open .text-button:focus-visible,
+.menu-brand:focus-visible {
+  outline-color: var(--wine);
+}
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%);
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.course-name-break {
+  display: none;
+}
+.page-footer {
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.panel[open]::backdrop {
+  animation: menu-backdrop-in 0.45s ease both;
+}
+.panel[data-closing]::backdrop {
+  animation: menu-backdrop-out 0.36s ease both;
+}
+.navigation-open[open] .panel-menu button {
+  animation: menu-item-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.navigation-open .panel-menu button:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.navigation-open .panel-menu button:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.navigation-open .panel-menu button:nth-child(3) {
+  animation-delay: 0.22s;
+}
+.navigation-open .panel-menu button:nth-child(4) {
+  animation-delay: 0.28s;
+}
+.navigation-open[open] .panel-close svg {
+  animation: menu-close-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.navigation-open[data-closing] .menu-body {
+  opacity: 0;
+  transform: translateY(-7px);
+  transition:
+    opacity 0.22s,
+    transform 0.3s;
+}
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes menu-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes menu-backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes menu-close-in {
+  from {
+    opacity: 0;
+    rotate: -45deg;
+  }
+  to {
+    opacity: 1;
+    rotate: 0deg;
+  }
+}
+
+@media (max-width: 760px) {
+  .masthead,
+  .masthead.is-scrolled {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: start;
+    padding: max(17px, env(safe-area-inset-top)) 16px 15px;
+    min-height: 96px;
+  }
+  .masthead .brand,
+  .masthead.is-scrolled .brand {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 5px;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .masthead .brand span,
+  .masthead.is-scrolled .brand span {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: 1.4px;
+    padding: 0;
+  }
+  .masthead .brand img,
+  .masthead.is-scrolled .brand img {
+    width: 30px;
+    height: 31px;
+  }
+  .masthead .language-toggle,
+  .masthead.is-scrolled .language-toggle {
+    position: static;
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: -7px 0 0;
+  }
+  .masthead .language-toggle .utility-caption {
+    display: none;
+  }
+  .masthead .menu-toggle,
+  .masthead.is-scrolled .menu-toggle {
+    position: static;
+    grid-column: 3;
+    grid-row: 1;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: -7px 0 0;
+    color: #fff;
+  }
+  .masthead .menu-toggle .interface-icon,
+  .masthead .language-toggle .interface-icon {
+    width: 25px;
+    height: 25px;
+    stroke-width: 1.65;
+  }
+  .masthead .navigation,
+  .masthead.is-scrolled .navigation,
+  .masthead .enquire {
+    display: none;
+  }
+  .masthead {
+    background: linear-gradient(180deg, #1a101e55, transparent);
+  }
+  .panel.navigation-open {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  .navigation-open .panel-close {
+    top: max(17px, env(safe-area-inset-top));
+  }
+  .menu-masthead {
+    padding-top: max(17px, env(safe-area-inset-top));
+  }
+}
+@media (max-width: 360px) {
+  .masthead,
+  .masthead.is-scrolled,
+  .menu-masthead {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .masthead .brand span,
+  .masthead.is-scrolled .brand span,
+  .menu-brand span {
+    font-size: 19px;
+    letter-spacing: 1px;
+  }
+  .menu-body {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+}
+
+/* Keep the approved monogram while fitting the longer working course name. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .masthead.is-scrolled .brand span {
+    font-size: 17px;
+    letter-spacing: 1.2px;
+  }
+}
+
+/* Keep the mark centred above the name as the desktop header compacts. */
+@media (min-width: 761px) {
+  .masthead.is-scrolled .brand {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .masthead.is-scrolled .brand img {
+    width: 30px;
+    height: 31px;
+  }
+  .masthead.is-scrolled .brand span {
+    font-size: 19px;
+    letter-spacing: 2.4px;
+  }
+  .masthead.is-scrolled .navigation {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .course-name-break {
+    display: block;
+  }
+  .masthead .brand span,
+  .masthead.is-scrolled .brand span,
+  .menu-brand span {
+    font-size: 18px;
+    line-height: 1.2;
+    letter-spacing: 1.3px;
+    text-align: center;
+  }
+  .menu-masthead {
+    min-height: 124px;
+  }
+}
+@media (max-width: 380px) {
+  .masthead .brand span,
+  .masthead.is-scrolled .brand span,
+  .menu-brand span {
+    font-size: 16.5px;
+    letter-spacing: 1.1px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel[open]::backdrop,
+  .panel[data-closing]::backdrop,
+  .navigation-open[open] .panel-menu button,
+  .navigation-open[open] .panel-close svg {
+    animation: none;
+  }
+}

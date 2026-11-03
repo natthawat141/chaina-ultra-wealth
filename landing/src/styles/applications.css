@@ -1,0 +1,514 @@
+.application-page {
+  position: relative;
+  isolation: isolate;
+  color-scheme: light;
+  font:
+    400 15px/1.7 ThaiUI,
+    sans-serif;
+}
+.application-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at top right, #b39a7830, transparent 55%);
+  pointer-events: none;
+}
+.application-document {
+  position: relative;
+  isolation: isolate;
+  padding: 38px 42px 42px;
+  border: 1px solid #4b182826;
+  background: #fbf8f1;
+  box-shadow: 0 14px 55px #4b182808;
+}
+.application-document::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../../assets/ornaments/woven-ornament.svg") right -150px
+    top -200px / 430px no-repeat;
+  opacity: 0.04;
+  pointer-events: none;
+}
+.application-page[data-ready="true"] .application-document {
+  animation: application-document-open 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.application-document-heading {
+  padding-bottom: 26px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid #4b182830;
+}
+.application-document-seal {
+  width: 43px;
+  height: 48px;
+  flex-shrink: 0;
+  margin-top: 5px;
+  filter: brightness(0) saturate(100%) invert(12%) sepia(20%) saturate(2000%)
+    hue-rotate(296deg) brightness(85%);
+}
+.application-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.application-introduction > .application-label {
+  font:
+    400 21px/1.7 ThaiEditorial,
+    serif;
+}
+.application-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--porcelain);
+  text-decoration: none;
+}
+.application-back {
+  position: absolute;
+  left: 5vw;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--porcelain);
+}
+.application-back::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+  transform: scaleX(0.25);
+  transform-origin: left;
+  transition: transform 350ms ease;
+}
+.application-back:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+.application-brand img {
+  width: 32px;
+  height: 34px;
+}
+.application-brand span {
+  font:
+    500 22px/1.3 Privé,
+    Georgia,
+    serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.application-course-name {
+  font:
+    500 44px/1.15 Privé,
+    Georgia,
+    serif;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.application-title {
+  font:
+    400 clamp(27px, 2.8vw, 36px)/1.6 ThaiEditorial,
+    serif;
+  margin: 0;
+  scroll-margin-top: 28px;
+}
+.application-title:focus {
+  outline: none;
+}
+.application-section-title {
+  font:
+    400 23px/1.7 ThaiEditorial,
+    serif;
+  margin: 0 0 20px;
+}
+.application-label {
+  display: block;
+  margin-bottom: 9px;
+  font-weight: 500;
+  font-size: 14px;
+}
+.application-input {
+  display: block;
+  width: 100%;
+  min-height: 49px;
+  border: 0;
+  border-bottom: 1px solid #4b18285c;
+  border-radius: 0;
+  background: transparent;
+  padding: 10px 0;
+  color: var(--wine);
+  font: inherit;
+  font-size: 16px;
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+.application-input:focus {
+  outline: none;
+  border-bottom-color: var(--wine);
+  box-shadow: 0 1px 0 var(--wine);
+}
+/* Keep the browser's autofill behavior, with the document's paper and ink. */
+.application-input:is(:autofill, :-webkit-autofill) {
+  -webkit-text-fill-color: var(--wine);
+  caret-color: var(--wine);
+  box-shadow: inset 0 0 0 1000px #fbf8f1;
+}
+.application-input:is(:autofill, :-webkit-autofill):focus {
+  box-shadow:
+    inset 0 0 0 1000px #fbf8f1,
+    0 1px 0 var(--wine);
+}
+.application-introduction textarea {
+  line-height: 2.1;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(2.1em - 1px),
+    #4b182816 calc(2.1em - 1px),
+    #4b182816 2.1em
+  );
+  background-position: 0 10px;
+}
+.application-input[aria-invalid="true"] {
+  border-color: #a02c36;
+}
+.application-hint {
+  margin: 7px 0 0;
+  color: #7b6067;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.application-error {
+  margin: 7px 0 0;
+  color: #a02c36;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.application-progress {
+  list-style: none;
+  padding: 0;
+}
+.application-progress li {
+  border-bottom: 1px solid #4b18282b;
+  padding-bottom: 14px;
+  font-size: 13px;
+  color: #80676c;
+}
+.application-progress li[data-active="true"] {
+  color: var(--wine);
+  border-bottom-color: var(--wine);
+}
+.application-progress span {
+  margin-right: 8px;
+  font:
+    400 12px/1 Arial,
+    sans-serif;
+}
+.application-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 49px;
+  border: 1px solid var(--wine);
+  padding: 12px 24px;
+  background: var(--wine);
+  color: var(--porcelain);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 150ms;
+}
+.application-primary:hover {
+  background: #652538;
+}
+.application-secondary {
+  appearance: none;
+  border: 0;
+  border-bottom: 1px solid #4b182866;
+  padding: 5px 0;
+  background: none;
+  color: var(--wine);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.application-page :is(a, button, input[type="checkbox"]):focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 4px;
+}
+.application-header :is(a, button):focus-visible {
+  outline-color: var(--porcelain);
+}
+.application-next-steps li::marker {
+  color: #8b6c74;
+}
+.application-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid #4b18281c;
+  border-left: 2px solid #4b182866;
+  padding: 15px 18px;
+  background: #4b182806;
+  color: #6c4652;
+  font-size: 12px;
+  line-height: 1.9;
+}
+.application-notice > svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+.application-notice strong {
+  display: block;
+  font-weight: 500;
+  color: var(--wine);
+}
+.application-notice p {
+  margin: 3px 0 0;
+}
+.application-notice[data-variant="error"] {
+  border-left-color: #8c3547;
+  background: #8c35470a;
+}
+.application-receipt {
+  padding: 14px 18px 12px;
+  text-align: center;
+}
+.application-receipt-seal {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 28px;
+  stroke: var(--wine);
+}
+.receipt-seal-orbit {
+  stroke-width: 0.6;
+  stroke-opacity: 0.25;
+}
+.receipt-seal-ring {
+  stroke-width: 0.9;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: receipt-line-draw 1000ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+}
+.receipt-seal-check {
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: receipt-line-draw 600ms ease 700ms both;
+}
+.application-receipt-message {
+  margin: 17px 0 0;
+  font-size: 15px;
+  line-height: 1.9;
+}
+.application-receipt-description {
+  max-width: 510px;
+  margin: 10px auto 0;
+  font-size: 13px;
+  line-height: 2;
+  color: #7b6067;
+}
+.application-receipt-notice {
+  max-width: 530px;
+  margin: 28px auto 0;
+  text-align: left;
+}
+.application-receipt-reference {
+  margin: 32px 0;
+  padding: 24px 0;
+  border-top: 1px solid #4b18281f;
+  border-bottom: 1px solid #4b18281f;
+}
+.application-receipt-reference p {
+  margin: 0 0 9px;
+  color: #7b6067;
+  font-size: 12px;
+}
+.application-receipt-reference > span {
+  font:
+    500 clamp(25px, 3vw, 34px)/1.4 Privé,
+    Georgia,
+    serif;
+  letter-spacing: 0.07em;
+}
+.application-receipt-journey .application-section-title {
+  margin-bottom: 3px;
+}
+.application-receipt-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+}
+.application-receipt-steps li {
+  position: relative;
+  padding: 0 12px;
+}
+.application-receipt-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: calc(50% + 24px);
+  width: calc(100% - 48px);
+  height: 1px;
+  background: #4b182824;
+}
+.receipt-step-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  margin: 0 auto 15px;
+  border: 1px solid #4b182840;
+  border-radius: 50%;
+  font-size: 11px;
+}
+.application-receipt-steps [data-current="true"] .receipt-step-marker {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--porcelain);
+}
+.application-receipt-steps h3 {
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0;
+}
+.application-receipt-steps p {
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.9;
+  color: #7b6067;
+}
+.application-receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 36px;
+}
+@media (max-width: 760px) {
+  .application-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .application-back {
+    position: relative;
+    left: auto;
+    align-self: flex-start;
+    order: 1;
+    font-size: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .application-receipt {
+    padding: 0;
+  }
+  .application-receipt-seal {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 22px;
+  }
+  .application-receipt-steps {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    text-align: left;
+  }
+  .application-receipt-steps li {
+    display: flex;
+    gap: 15px;
+    padding: 0;
+  }
+  .receipt-step-marker {
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .application-receipt-steps li:not(:last-child)::before {
+    top: 39px;
+    left: 16px;
+    width: 1px;
+    height: calc(100% - 19px);
+  }
+  .application-document {
+    padding: 28px 22px 30px;
+  }
+  .application-document-seal {
+    width: 30px;
+    height: 35px;
+  }
+  .application-document-heading {
+    gap: 12px;
+  }
+  .application-title {
+    font-size: 25px;
+  }
+  .application-brand {
+    gap: 10px;
+  }
+  .application-brand img {
+    width: 25px;
+    height: 28px;
+  }
+  .application-brand span {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+}
+@media (max-width: 360px) {
+  .application-brand {
+    gap: 8px;
+  }
+  .application-brand span {
+    font-size: 14px;
+    letter-spacing: 0.6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .receipt-seal-ring,
+  .receipt-seal-check {
+    animation: none;
+  }
+  .application-page[data-ready="true"] .application-document {
+    animation: none;
+  }
+  .application-input,
+  .application-primary {
+    transition: none;
+  }
+}
+@keyframes receipt-line-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes application-document-open {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

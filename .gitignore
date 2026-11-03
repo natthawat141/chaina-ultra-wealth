@@ -1,5 +1,6 @@
 **/node_modules/
 **/dist/
+**/.wrangler/
 .DS_Store
 *.log
 .env
@@ -17,5 +18,6 @@ landing/header-*.png
 landing/menu-*.png
 landing/pattern-*.png
 landing/scroll-*.png
+landing/content-*.png
 **/verification.json
 **/*-verification.json

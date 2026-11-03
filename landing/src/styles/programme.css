@@ -1,0 +1,840 @@
+@font-face {
+  font-family: ThaiEditorial;
+  src: url("../../assets/fonts/noto-serif-thai.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: ThaiUI;
+  src: url("../../assets/fonts/noto-sans-thai.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+.page:lang(th) .introduction h2,
+.page:lang(th) .image-panel h2,
+.page:lang(th) .closing-section h2,
+.heritage-section h2,
+.directors-section h2,
+.directors-grid h3,
+.panel:lang(th) h2 {
+  font-family: ThaiEditorial, serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.hero-copy .hero-course-name {
+  font-family: Privé, Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(54px, 5.5vw, 88px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.hero-mobile-break {
+  display: none;
+}
+.page:lang(th) .hero-copy p {
+  font:
+    400 18px/1.8 ThaiUI,
+    sans-serif;
+  max-width: 760px;
+  margin-top: 16px;
+}
+.page:lang(th) .discover,
+.page:lang(th) .editorial-link {
+  font:
+    400 16px/1.8 ThaiUI,
+    sans-serif;
+  padding-bottom: 6px;
+}
+.page:lang(th) .hero-actions .discover {
+  display: inline-block;
+  margin-top: 0;
+  text-decoration: none;
+}
+.page:lang(th) .navigation button span:lang(th) {
+  font:
+    400 14px/1.8 ThaiUI,
+    sans-serif;
+}
+.page:lang(th) .masthead .enquire {
+  font:
+    400 15px/1.8 ThaiUI,
+    sans-serif;
+}
+.page:lang(th) .introduction h2 {
+  font-size: clamp(30px, 2.5vw, 41px);
+  line-height: 1.7;
+}
+.page:lang(th) .introduction-copy p {
+  font:
+    400 17px/2.05 ThaiUI,
+    sans-serif;
+  color: #67484b;
+  margin-bottom: 24px;
+}
+.page:lang(th) .introduction-copy .scroll-emphasis {
+  font-size: clamp(22px, 2vw, 29px);
+  font-weight: 500;
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+.scroll-phrase {
+  color: var(--wine);
+  color: color-mix(
+    in srgb,
+    var(--wine)
+      calc(
+        clamp(
+            0,
+            var(--reading-progress, 1) * var(--phrase-count) -
+              var(--phrase-index),
+            1
+          ) *
+          100%
+      ),
+    #80636c
+  );
+}
+.motion-paused .scroll-phrase {
+  color: var(--wine);
+}
+@media (prefers-reduced-motion: reduce), print {
+  .scroll-phrase {
+    color: var(--wine);
+  }
+}
+.page:lang(th) .image-panel h2 {
+  font-size: clamp(29px, 2.2vw, 37px);
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+.page:lang(th) .closing-section h2 {
+  font-size: clamp(30px, 2.4vw, 39px);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+.closing-copy {
+  font:
+    400 15px/1.9 ThaiUI,
+    sans-serif;
+  margin: 0 auto 24px;
+  max-width: 620px;
+  padding: 0 12px;
+  color: #f3efe8d9;
+  text-wrap: balance;
+}
+.page:lang(th) .back-to-top {
+  position: relative;
+  min-height: 44px;
+  font:
+    400 14px/1.6 ThaiUI,
+    sans-serif;
+}
+.back-to-top::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 350ms ease;
+}
+.back-to-top:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+.programme-facts dt {
+  font:
+    400 13px/1.9 ThaiUI,
+    sans-serif;
+  color: #75605f;
+  margin-bottom: 12px;
+}
+.programme-facts dd {
+  font:
+    400 17px/1.95 ThaiUI,
+    sans-serif;
+  margin: 0;
+  color: var(--wine);
+}
+.curriculum-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 900px;
+  aspect-ratio: 1;
+  right: -560px;
+  top: -410px;
+  background: url("../../assets/ornaments/woven-ornament.svg") center/contain
+    no-repeat;
+  opacity: 0.08;
+  pointer-events: none;
+}
+.curriculum-section h2,
+.admissions-section h2 {
+  font:
+    400 clamp(29px, 2.4vw, 39px)/1.65 ThaiEditorial,
+    serif;
+  margin: 0;
+  letter-spacing: 0;
+}
+.curriculum-heading > p {
+  font:
+    400 16px/2 ThaiUI,
+    sans-serif;
+  margin: 0;
+  color: #f3efe8cf;
+  max-width: 590px;
+}
+.curriculum-grid article {
+  border-top: 1px solid #f3efe834;
+  padding-top: 24px;
+}
+.curriculum-grid h3,
+.organisation-learning h3 {
+  font:
+    400 25px/1.7 ThaiEditorial,
+    serif;
+  margin: 0 0 15px;
+  letter-spacing: 0;
+}
+.curriculum-grid p,
+.organisation-learning > p {
+  font:
+    400 15px/2 ThaiUI,
+    sans-serif;
+  margin: 0;
+  color: #f3efe8cf;
+  max-width: 590px;
+}
+.organisation-learning {
+  margin-top: 42px;
+}
+.organisation-gallery figure {
+  min-width: 0;
+  margin: 0;
+}
+.organisation-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #30121d;
+}
+.organisation-image-drift {
+  position: absolute;
+  inset: -16px 0;
+  transform: translate3d(0, var(--section-shift, 0px), 0);
+  transition: transform 250ms ease-out;
+}
+.organisation-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.9) contrast(1.02);
+  transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.organisation-gallery figure:hover img {
+  transform: scale(1.055);
+}
+.organisation-gallery figcaption {
+  padding-top: 22px;
+}
+.organisation-gallery h3 {
+  font:
+    400 clamp(19px, 1.6vw, 24px)/1.7 ThaiEditorial,
+    serif;
+  margin: 0 0 8px;
+}
+.organisation-gallery figcaption p {
+  font:
+    400 13px/1.9 ThaiUI,
+    sans-serif;
+  margin: 0;
+  color: #f3efe8b8;
+}
+.organisation-learning .programme-note {
+  font-size: 11px;
+  margin-top: 26px;
+  max-width: none;
+  color: #f3efe8ad;
+}
+.motion-paused .organisation-photo img,
+.motion-paused .organisation-image-drift {
+  transform: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .organisation-gallery figure:hover img,
+  .organisation-image-drift {
+    transform: none;
+  }
+}
+.experience-description {
+  font:
+    400 15px/1.9 ThaiUI,
+    sans-serif;
+  color: var(--porcelain);
+  max-width: 460px;
+  margin: 0 auto 25px;
+  text-wrap: pretty;
+  text-shadow: 0 1px 8px #1f141c66;
+}
+.admissions-summary > p {
+  font:
+    400 16px/2 ThaiUI,
+    sans-serif;
+  color: #67484b;
+  max-width: 520px;
+  margin: 24px 0 0;
+}
+.admissions-summary .course-fee {
+  font-size: 13px;
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid #4b18282b;
+}
+.course-fee strong {
+  display: block;
+  font:
+    400 clamp(26px, 2.3vw, 35px)/1.8 ThaiEditorial,
+    serif;
+  color: var(--wine);
+  margin-top: 8px;
+}
+.course-fee strong span {
+  font:
+    400 14px/1.8 ThaiUI,
+    sans-serif;
+  margin-left: 12px;
+  white-space: nowrap;
+}
+.admissions-summary .admissions-note {
+  font-size: 12px;
+  line-height: 1.95;
+  margin-top: 12px;
+  max-width: 410px;
+}
+.admissions-steps {
+  list-style: decimal;
+  padding-left: 25px;
+  margin: 0;
+}
+.admissions-steps li {
+  padding: 24px 0 25px 15px;
+  border-top: 1px solid #4b18282b;
+}
+.admissions-steps li::marker {
+  font:
+    400 24px/1 Privé,
+    serif;
+  color: var(--wine);
+}
+.admissions-steps h3 {
+  font:
+    400 23px/1.7 ThaiEditorial,
+    serif;
+  margin: 0 0 12px;
+}
+.admissions-steps p {
+  font:
+    400 15px/2 ThaiUI,
+    sans-serif;
+  margin: 0;
+  color: #67484b;
+  max-width: 490px;
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .programme-facts dd {
+    font-size: 15px;
+  }
+  .admissions-steps h3 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 760px) {
+  .hero-desktop-break {
+    display: none;
+  }
+  .programme-facts > div {
+    display: grid;
+    grid-template-columns: 105px 1fr;
+    gap: 12px;
+  }
+  .programme-facts dt {
+    font-size: 12px;
+    margin: 0;
+  }
+  .programme-facts dd {
+    font-size: 14px;
+    line-height: 1.95;
+  }
+  .curriculum-section h2,
+  .admissions-section h2 {
+    font-size: 27px;
+    line-height: 1.75;
+  }
+  .curriculum-heading > p {
+    font-size: 15px;
+    line-height: 2;
+  }
+  .curriculum-grid article {
+    padding-top: 23px;
+  }
+  .curriculum-grid h3 {
+    font-size: 23px;
+    line-height: 1.7;
+  }
+  .curriculum-grid p,
+  .organisation-learning > p {
+    font-size: 14px;
+    line-height: 2;
+  }
+  .organisation-learning {
+    margin-top: 32px;
+  }
+  .organisation-photo {
+    aspect-ratio: 3 / 2;
+  }
+  .organisation-gallery figcaption {
+    padding-top: 16px;
+  }
+  .organisation-gallery h3 {
+    font-size: 21px;
+  }
+  .organisation-learning .programme-note {
+    font-size: 11px;
+  }
+  .experience-description {
+    font-size: 14px;
+    margin-bottom: 23px;
+  }
+  .admissions-summary > p {
+    font-size: 15px;
+  }
+  .course-fee strong {
+    font-size: 28px;
+  }
+  .admissions-steps li {
+    padding: 22px 0 24px 7px;
+  }
+  .admissions-steps h3 {
+    font-size: 22px;
+  }
+  .admissions-steps p {
+    font-size: 14px;
+  }
+}
+.heritage-section h2,
+.directors-section h2 {
+  font-size: clamp(29px, 2.4vw, 39px);
+  line-height: 1.65;
+  margin: 0;
+}
+.heritage-heading p,
+.directors-intro {
+  font:
+    400 17px/2.05 ThaiUI,
+    sans-serif;
+  margin: 0;
+  color: #67484b;
+  max-width: 610px;
+}
+.heritage-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 40px;
+  align-items: center;
+  margin: 55px 0 48px;
+  padding: 34px 0;
+  border-top: 1px solid #4b182824;
+  border-bottom: 1px solid #4b182824;
+}
+.heritage-stats strong {
+  display: block;
+  font:
+    400 77px/1 Privé,
+    Georgia,
+    serif;
+  letter-spacing: -2px;
+}
+.heritage-stats span {
+  display: block;
+  font:
+    400 13px/1.8 ThaiUI,
+    sans-serif;
+  margin-top: 14px;
+}
+.heritage-stats > p {
+  font:
+    400 15px/2 ThaiUI,
+    sans-serif;
+  margin: 0;
+  max-width: 380px;
+  color: #67484b;
+}
+.heritage-photos figure {
+  margin: 0;
+  min-width: 0;
+}
+.archive-photo-button {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  appearance: none;
+  display: block;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  background: #e5dfd4;
+  cursor: pointer;
+  overflow: hidden;
+}
+.heritage-image-drift {
+  position: absolute;
+  inset: -18px 0;
+  transform: translate3d(0, var(--section-shift, 0px), 0);
+}
+.heritage-photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.72);
+  transition:
+    filter 600ms ease,
+    transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.archive-photo-button:is(:hover, :focus-visible) img {
+  filter: saturate(1);
+  transform: scale(1.045);
+}
+.heritage-gallery-link {
+  position: relative;
+}
+.heritage-gallery-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.heritage-gallery-link:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+.motion-paused .heritage-image-drift {
+  transform: none;
+}
+.heritage-photos figcaption {
+  font:
+    400 12px/1.9 ThaiUI,
+    sans-serif;
+  margin-top: 13px;
+  color: #75605f;
+}
+.heritage-section .text-button:focus-visible,
+.archive-photo-button:focus-visible {
+  outline: 1px solid var(--wine);
+  outline-offset: 6px;
+}
+.directors-section::before,
+.directors-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  aspect-ratio: 1;
+  width: 850px;
+  background: url("../../assets/ornaments/woven-ornament.svg") center/contain
+    no-repeat;
+  filter: brightness(0);
+  opacity: 0.045;
+  pointer-events: none;
+}
+.directors-section::before {
+  right: -390px;
+  top: -430px;
+  transform: rotate(-18deg);
+}
+.directors-section::after {
+  left: -470px;
+  bottom: -360px;
+  transform: rotate(16deg);
+}
+.directors-intro {
+  margin-top: 22px;
+  max-width: 830px;
+}
+.directors-grid article {
+  min-width: 0;
+}
+.director-portrait {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4/5;
+  background: linear-gradient(145deg, #e9e3d8, #ded5c7);
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+.director-portrait::before {
+  content: "";
+  position: absolute;
+  width: 155%;
+  aspect-ratio: 1;
+  top: -26%;
+  right: -67%;
+  background: url("../../assets/ornaments/woven-ornament.svg") center/contain
+    no-repeat;
+  filter: brightness(0);
+  opacity: 0.085;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+.director-portrait img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.directors-grid h3 {
+  font-size: clamp(24px, 2vw, 30px);
+  line-height: 1.7;
+  margin: 0 0 20px;
+}
+.directors-grid p {
+  font:
+    400 15px/1.95 ThaiUI,
+    sans-serif;
+  margin: 0;
+  color: #67484b;
+}
+.director-appointment {
+  padding-top: 20px;
+  border-top: 1px solid #4b18283b;
+  margin-bottom: 15px;
+}
+.directors-grid .director-role {
+  font:
+    400 22px/1.75 ThaiEditorial,
+    serif;
+  color: var(--wine);
+  margin: 0 0 4px;
+}
+.directors-grid .director-organisation {
+  font:
+    400 18px/1.8 ThaiUI,
+    sans-serif;
+  color: var(--wine);
+  text-wrap: pretty;
+}
+.directors-grid .director-credentials {
+  font-size: 14px;
+  line-height: 1.95;
+  max-width: 360px;
+  text-wrap: pretty;
+}
+.directors-grid .director-alias {
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 13px 0 0;
+  color: #7b6165;
+}
+
+.panel:lang(th) {
+  max-height: calc(100dvh - 40px);
+}
+.panel:lang(th) h2 {
+  font-size: 30px;
+  line-height: 1.6;
+  padding-right: 15px;
+  margin-bottom: 20px;
+}
+.panel:lang(th) .panel-copy {
+  font:
+    400 16px/2 ThaiUI,
+    sans-serif;
+}
+.panel-details {
+  padding-left: 20px;
+  margin: 20px 0 0;
+  font:
+    400 15px/1.95 ThaiUI,
+    sans-serif;
+}
+.panel-details li {
+  padding: 0 0 12px 4px;
+}
+.panel-note {
+  margin: 20px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid #f3efe833;
+  font:
+    400 13px/1.95 ThaiUI,
+    sans-serif;
+  color: #f3efe8c9;
+}
+.panel.navigation-open:lang(th) .panel-menu button {
+  font:
+    400 18px/1.8 ThaiUI,
+    sans-serif;
+}
+.page:lang(th) .navigation-open {
+  max-height: 100dvh;
+}
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  .introduction-copy {
+    max-width: 760px;
+  }
+  .page:lang(th) .introduction h2 br {
+    display: none;
+  }
+  .directors-grid h3 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .hero-mobile-break {
+    display: inline;
+  }
+  .hero-copy .hero-course-name {
+    font-size: clamp(44px, 11.5vw, 68px);
+    line-height: 1.02;
+    max-width: 440px;
+  }
+  .page:lang(th) .hero-copy p {
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 340px;
+    margin-top: 14px;
+  }
+  .page:lang(th) .discover {
+    font-size: 15px;
+  }
+  .page:lang(th) .hero-copy {
+    bottom: 11.5%;
+  }
+  .page:lang(th) .introduction h2 {
+    font-size: 27px;
+    line-height: 1.75;
+  }
+  .page:lang(th) .introduction-copy p {
+    font-size: 15px;
+    line-height: 2.05;
+    margin-bottom: 22px;
+  }
+  .page:lang(th) .image-panel h2 {
+    font-size: 27px;
+    line-height: 1.75;
+  }
+  .page:lang(th) .editorial-link {
+    font-size: 14px;
+  }
+  .page:lang(th) .closing-section h2 {
+    font-size: 27px;
+    line-height: 1.75;
+  }
+  .closing-copy {
+    font-size: 13px;
+    line-height: 2;
+    max-width: 340px;
+  }
+  .heritage-section h2,
+  .directors-section h2 {
+    font-size: 27px;
+    line-height: 1.75;
+  }
+  .heritage-heading p,
+  .directors-intro {
+    font-size: 15px;
+    line-height: 2.05;
+  }
+  .heritage-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 20px;
+    margin: 34px 0;
+    padding: 30px 0;
+  }
+  .heritage-stats strong {
+    font-size: 67px;
+  }
+  .heritage-stats span {
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 12px;
+  }
+  .heritage-stats > p {
+    grid-column: 1/-1;
+    font-size: 14px;
+    max-width: none;
+  }
+  .heritage-photos figcaption {
+    font-size: 11px;
+    line-height: 1.9;
+  }
+  .directors-section::before {
+    width: 610px;
+    right: -360px;
+    top: -290px;
+  }
+  .directors-section::after {
+    width: 640px;
+    left: -420px;
+    bottom: -270px;
+  }
+  .director-portrait {
+    max-width: 430px;
+    margin-bottom: 22px;
+  }
+  .directors-grid h3 {
+    font-size: 25px;
+    margin-bottom: 17px;
+  }
+  .directors-grid p {
+    font-size: 14px;
+  }
+  .director-appointment {
+    padding-top: 17px;
+    margin-bottom: 13px;
+  }
+  .directors-grid .director-role {
+    font-size: 21px;
+  }
+  .directors-grid .director-organisation {
+    font-size: 17px;
+  }
+  .panel:lang(th) h2 {
+    font-size: 25px;
+    line-height: 1.6;
+  }
+  .panel:lang(th) .panel-copy {
+    font-size: 15px;
+    line-height: 2;
+  }
+  .panel-details {
+    font-size: 14px;
+    line-height: 2;
+  }
+  .panel-note {
+    font-size: 12px;
+    line-height: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heritage-image-drift,
+  .archive-photo-button:is(:hover, :focus-visible) img {
+    transform: none;
+  }
+  .heritage-gallery-link::after {
+    transition: none;
+  }
+  .heritage-photos img {
+    transition: none;
+  }
+}

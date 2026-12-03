@@ -7,7 +7,6 @@ import ApplicationReview from "../features/applications/components/ApplicationRe
 import ApplicationNotice from "../features/applications/components/ApplicationNotice";
 import EntryIntro from "../components/intro/EntryIntro";
 import useEntryIntro from "../hooks/useEntryIntro";
-import monogram from "../../assets/monogram.svg";
 import {
   emptyApplication,
   validateApplication,
@@ -23,8 +22,9 @@ export default function ApplicationPage() {
   const [data, setData] = useState<ApplicationDraft>({ ...emptyApplication });
   const [errors, setErrors] = useState<ApplicationErrors>({});
   const [step, setStep] = useState<1 | 2>(1);
-  const [consent, setConsent] = useState(false);
-  const [consentError, setConsentError] = useState(false);
+  const [confirmed, setConfirmed] = useState(false);
+  const [confirmationError, setConfirmationError] = useState(false);
+  const [showSubmitSeal, setShowSubmitSeal] = useState(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -36,6 +36,15 @@ export default function ApplicationPage() {
     if (!introVisible) titleRef.current?.focus({ preventScroll: true });
   }, [introVisible]);
 
+  useEffect(() => {
+    if (!showSubmitSeal) return;
+
+    const timeout = window.setTimeout(() => {
+      navigate("/apply/preview", { state: { previewed: true } });
+    }, 620);
+    return () => window.clearTimeout(timeout);
+  }, [navigate, showSubmitSeal]);
+
   function moveTo(nextStep: 1 | 2) {
     setStep(nextStep);
     titleRef.current?.focus({ preventScroll: true });
@@ -44,12 +53,14 @@ export default function ApplicationPage() {
 
   function updateField(name: keyof ApplicationDraft, value: string) {
     setData((current) => ({ ...current, [name]: value }));
+    setConfirmed(false);
     if (errors[name])
       setErrors((current) => ({ ...current, [name]: undefined }));
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (showSubmitSeal) return;
     if (step === 1) {
       const nextErrors = validateApplication(data);
       setErrors(nextErrors);
@@ -61,13 +72,17 @@ export default function ApplicationPage() {
       moveTo(2);
       return;
     }
-    if (!consent) {
-      setConsentError(true);
-      document.getElementById("application-consent")?.focus();
+    if (!confirmed) {
+      setConfirmationError(true);
+      document.getElementById("application-confirmation")?.focus();
       return;
     }
-    // Mockup only: no API call, storage, email or actual application is created.
-    navigate("/apply/preview", { state: { previewed: true } });
+    // Confirmation is local until the application endpoint is connected.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      navigate("/apply/preview", { state: { previewed: true } });
+      return;
+    }
+    setShowSubmitSeal(true);
   }
 
   return (
@@ -76,67 +91,28 @@ export default function ApplicationPage() {
         <EntryIntro purpose="application" onComplete={setIntroVisible} />
       )}
       <ApplicationLayout inert={introVisible}>
-        <div className="application-document-heading flex items-start justify-between gap-5">
-          <div>
-            <h1 ref={titleRef} tabIndex={-1} className="application-title">
-              สมัครเข้าร่วมหลักสูตร
-            </h1>
-            <p className="mt-3 mb-0 text-[14px] leading-7 text-wine/75">
-              แนะนำตัวและธุรกิจของคุณสำหรับ{" "}
-              <span lang="en">ChinThai Exclusive</span>
-            </p>
-          </div>
-          <img
-            className="application-document-seal"
-            src={monogram}
-            width="48"
-            height="50"
-            alt=""
-          />
-        </div>
-        <p className="min-[1001px]:hidden mb-6 text-sm leading-7">
-          ค่าหลักสูตรตามร่าง{" "}
-          <strong className="font-medium">300,000 THB</strong> ต่อท่าน
-        </p>
-        <ApplicationNotice
-          title="แบบฟอร์มตัวอย่าง"
-          className="application-mock-note"
-        >
-          ใช้ทดลองขั้นตอนเท่านั้น ไม่มีการส่งหรือบันทึกข้อมูล
-          กรุณาใช้ข้อมูลสมมติ
-        </ApplicationNotice>
+        <h1 ref={titleRef} tabIndex={-1} className="application-title">
+          สมัครเข้าร่วมหลักสูตร
+        </h1>
         <ol
-          className="application-progress my-8 grid grid-cols-2 gap-5"
+          className="application-progress mt-4 mb-7 flex flex-wrap gap-x-6 gap-y-1"
           aria-label="ขั้นตอนการสมัคร"
         >
-          <li
-            aria-current={step === 1 ? "step" : undefined}
-            data-active={step === 1}
-          >
-            <span aria-hidden="true">01</span> ข้อมูลผู้สมัคร
+          <li aria-current={step === 1 ? "step" : undefined}>
+            <span aria-hidden="true">1</span> ข้อมูลผู้สมัคร
           </li>
-          <li
-            aria-current={step === 2 ? "step" : undefined}
-            data-active={step === 2}
-          >
-            <span aria-hidden="true">02</span> ตรวจสอบและส่ง
+          <li aria-current={step === 2 ? "step" : undefined}>
+            <span aria-hidden="true">2</span> ตรวจสอบและยืนยัน
           </li>
         </ol>
         <form noValidate onSubmit={handleSubmit}>
           {step === 1 ? (
             <>
-              <p className="mb-6 text-xs leading-6 text-wine/60">
-                กรอกทุกช่อง ยกเว้นช่องที่ระบุว่าไม่บังคับ
-              </p>
               {Object.values(errors).some(Boolean) && (
                 <ApplicationNotice
-                  variant="error"
-                  title="กรุณาตรวจสอบข้อมูล"
-                  className="mb-6"
-                >
-                  ข้อมูลบางช่องยังไม่ครบหรือรูปแบบไม่ถูกต้อง
-                  ตรวจสอบช่องที่ระบุด้านล่างแล้วลองอีกครั้ง
-                </ApplicationNotice>
+                  title="กรุณาแก้ไขข้อมูลในช่องที่ระบุด้านล่าง"
+                  className="mb-5"
+                />
               )}
               <ApplicationFields
                 data={data}
@@ -147,33 +123,43 @@ export default function ApplicationPage() {
           ) : (
             <ApplicationReview
               data={data}
-              consent={consent}
-              error={consentError}
-              onConsent={(value) => {
-                setConsent(value);
-                setConsentError(false);
+              confirmed={confirmed}
+              error={confirmationError}
+              onConfirm={(value) => {
+                setConfirmed(value);
+                setConfirmationError(false);
               }}
             />
           )}
-          <div className="mt-9 flex flex-wrap items-center justify-between gap-5 border-t border-wine/15 pt-7">
-            {step === 2 ? (
+          <div className="application-form-actions mt-7 flex flex-wrap items-center gap-4">
+            {step === 2 && (
               <button
                 type="button"
                 className="application-secondary"
+                disabled={showSubmitSeal}
                 onClick={() => moveTo(1)}
               >
                 กลับไปแก้ไข
               </button>
-            ) : (
-              <span className="text-xs leading-6 text-wine/60">
-                ไม่มีการชำระเงินในขั้นตอนนี้
-              </span>
             )}
-            <button type="submit" className="application-primary ml-auto">
-              {step === 1 ? "ตรวจสอบข้อมูล" : "จำลองการส่งใบสมัคร"}
-              <span aria-hidden="true">→</span>
+            <button
+              type="submit"
+              className="application-primary application-submit ml-auto"
+              aria-disabled={showSubmitSeal || undefined}
+              data-sealing={showSubmitSeal}
+            >
+              <span className="application-submit-label">
+                {step === 1 ? "ตรวจสอบข้อมูล" : "ยืนยันข้อมูล"}
+                <span aria-hidden="true">→</span>
+              </span>
+              {showSubmitSeal && (
+                <span className="application-submit-seal" aria-hidden="true" />
+              )}
             </button>
           </div>
+          <p className="sr-only" role="status">
+            {showSubmitSeal && "กำลังยืนยันข้อมูล"}
+          </p>
         </form>
       </ApplicationLayout>
     </>

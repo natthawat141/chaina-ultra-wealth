@@ -20,7 +20,7 @@ npm run preview
 
 ## Structure
 
-- `src/App.tsx`: React Router routes for the landing page, application mockup and preview receipt.
+- `src/App.tsx`: React Router routes for the landing page, application form and confirmation screen.
 - `src/pages/`: route components; `LandingPage.tsx` composes the existing course sections.
 - `src/features/applications/`: typed application draft, client validation, form fields, review and shared application layout.
 - `src/components/sections/`: hero, course, experience, history, directors, admissions and closing sections.
@@ -51,15 +51,15 @@ is installed.
 
 The site is a draft. Speakers, dates, contact information and final course terms remain subject to confirmation. No registration or payment system is connected.
 
-## Application mockup
+## Application flow
 
-- `/apply`: fill in applicant details, then review and edit before continuing.
-- `/apply/preview`: clearly marked sample receipt with `CT-DEMO-0001`.
+- `/apply`: fill in applicant details, review them and confirm they are correct.
+- `/apply/preview`: confirms the review and states that the application has not been sent.
 - `/gallery`: standalone editorial gallery with all eight supplied archive photographs/media, programme anchors and a keyboard-accessible image viewer. Landing-page archive links now lead here instead of opening the former gallery dialog.
 - Application values live only in React state and are discarded on refresh or leaving the form. No API, database, email, browser storage or payment integration is used.
 - All application CTAs lead to `/apply`; the former information-only dialog is no longer the application destination.
 - Content remains Thai. The header and mobile menu open a language navigation panel with TH / ENG / 中文. Selection only previews the UI state; no translation, locale change, API or persistence is connected.
-- `tests/check-application.cjs` checks validation, editing, consent, routes, mobile overflow and that the mockup makes no write requests or browser-storage writes.
+- `tests/check-application.cjs` checks validation, editing, confirmation, routes, mobile overflow and that the form makes no write requests or browser-storage writes.
 
 ## Social sharing image
 

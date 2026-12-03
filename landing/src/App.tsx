@@ -4,6 +4,7 @@ import ApplicationPage from "./pages/ApplicationPage";
 import ApplicationPreviewPage from "./pages/ApplicationPreviewPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import GalleryPage from "./pages/GalleryPage";
+import TeamPage from "./pages/TeamPage";
 
 export default function App() {
   return (
@@ -11,6 +12,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/team" element={<TeamPage />} />
         <Route path="/apply" element={<ApplicationPage />} />
         <Route path="/apply/preview" element={<ApplicationPreviewPage />} />
         <Route path="*" element={<NotFoundPage />} />

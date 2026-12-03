@@ -1,0 +1,108 @@
+.team-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: clip;
+  padding: clamp(42px, 7vh, 88px) clamp(21px, 6vw, 90px) clamp(56px, 9vh, 110px);
+  background: radial-gradient(ellipse at 50% 0%, #5b2336, var(--wine) 65%);
+  color: var(--porcelain);
+}
+
+.team-page::before,
+.team-page::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: clamp(400px, 57vw, 860px);
+  aspect-ratio: 1;
+  background: url("../../assets/ornaments/woven-ornament.svg") center / contain
+    no-repeat;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.team-page::before {
+  top: 0;
+  right: 0;
+  transform: translate(64%, -62%) rotate(-14deg);
+}
+
+.team-page::after {
+  bottom: 0;
+  left: 0;
+  transform: translate(-64%, 64%) rotate(-14deg);
+}
+
+.team-content {
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+.team-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding-bottom: clamp(18px, 2.5vw, 30px);
+  border-bottom: 1px solid #f3efe84d;
+}
+
+.team-heading h1 {
+  margin: 0;
+  font:
+    400 clamp(42px, 6vw, 76px) / 1.08 ThaiEditorial,
+    serif;
+}
+
+.team-brand {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: clamp(8px, 1.2vw, 15px);
+  font:
+    500 clamp(13px, 1.8vw, 22px) / 1.2 Privé,
+    Georgia,
+    serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.team-brand img {
+  display: block;
+  width: clamp(24px, 3vw, 34px);
+  height: auto;
+}
+
+.team-portraits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 23px);
+  margin: 0;
+  padding: clamp(18px, 2.6vw, 34px) 0;
+  border-bottom: 1px solid #f3efe84d;
+  list-style: none;
+}
+
+.team-portrait {
+  aspect-ratio: 10 / 11;
+}
+
+@media (max-width: 600px) {
+  .team-portraits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 380px) {
+  .team-heading {
+    gap: 10px;
+  }
+
+  .team-heading h1 {
+    font-size: 36px;
+  }
+
+  .team-brand {
+    font-size: 11px;
+  }
+}

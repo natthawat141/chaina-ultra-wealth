@@ -68,8 +68,8 @@ const assert = require("node:assert/strict");
       const style = getComputedStyle(input);
       return { shadow: style.boxShadow, ink: style.webkitTextFillColor };
     });
-    assert(autofill.shadow.includes("rgb(251, 248, 241)"));
-    assert.equal(autofill.ink, "rgb(75, 24, 40)");
+    assert(autofill.shadow.includes("rgb(255, 255, 255)"));
+    assert.equal(autofill.ink, "rgb(41, 36, 42)");
     await cdp.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: [] });
     await cdp.detach();
     await page.getByRole("button", { name: "ตรวจสอบข้อมูล" }).click();
@@ -86,30 +86,24 @@ const assert = require("node:assert/strict");
         "Updated Example Business",
       ),
     );
-    await page.getByRole("button", { name: "จำลองการส่งใบสมัคร" }).click();
-    assert(await page.locator("#consent-error").isVisible());
-    await page.locator("#application-consent").check();
-    await page.getByRole("button", { name: "จำลองการส่งใบสมัคร" }).click();
+    await page.getByRole("button", { name: "ยืนยันข้อมูล" }).click();
+    assert(await page.locator("#confirmation-error").isVisible());
+    assert(await page.getByText("ขั้นตอนนี้จะยังไม่ส่งใบสมัคร").isVisible());
+    await page.locator("#application-confirmation").check();
+    await page.getByRole("button", { name: "ยืนยันข้อมูล" }).click();
     await page.waitForURL("**/apply/preview");
     await page
-      .getByRole("heading", { name: "ได้รับใบสมัครของคุณแล้ว", exact: true })
+      .getByRole("heading", { name: "ยืนยันข้อมูลเรียบร้อย", exact: true })
       .waitFor();
     assert(
-      (await page.locator("main").textContent()).includes(
-        "ยังไม่มีการส่งใบสมัคร",
-      ),
+      await page.getByText("ใบสมัครยังไม่ได้ส่ง", { exact: true }).isVisible(),
     );
-    assert((await page.locator("main").textContent()).includes("CT-DEMO-0001"));
     assert(!(await page.locator("main").textContent()).includes(draft.email));
     await page.reload({ waitUntil: "networkidle" });
     assert(
       await page
-        .getByRole("heading", { name: "ได้รับใบสมัครของคุณแล้ว", exact: true })
+        .getByRole("heading", { name: "ยืนยันข้อมูลเรียบร้อย", exact: true })
         .isVisible(),
-    );
-    assert.equal(
-      await page.locator(".application-receipt-steps li").count(),
-      3,
     );
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 844 });
@@ -125,7 +119,7 @@ const assert = require("node:assert/strict");
     });
     assert(
       await page
-        .getByRole("heading", { name: "ทดลองขั้นตอนการสมัคร" })
+        .getByRole("heading", { name: "สมัครเข้าร่วมหลักสูตร" })
         .isVisible(),
     );
     assert.equal(await page.locator(".application-receipt-seal").count(), 0);
@@ -155,6 +149,32 @@ const assert = require("node:assert/strict");
       await page.evaluate(() => document.body.style.overflow),
       "hidden",
     );
+    const company = page.locator("#company");
+    await company.fill(draft.company);
+    const applicationMenu = page.getByRole("button", { name: "เปิดเมนู" });
+    await applicationMenu.press("Enter");
+    const panel = page.getByRole("dialog");
+    assert(await panel.isVisible());
+    assert(
+      await panel.evaluate((dialog) => dialog.offsetHeight === innerHeight),
+    );
+    assert.equal(await applicationMenu.getAttribute("aria-expanded"), "true");
+    await panel.getByRole("button", { name: "หลักสูตร", exact: true }).click();
+    await panel
+      .getByRole("heading", { name: "หลักสูตรและรูปแบบการเรียนรู้" })
+      .waitFor();
+    await page.keyboard.press("Escape");
+    await panel.waitFor({ state: "hidden" });
+    assert(
+      await applicationMenu.evaluate((menu) => menu === document.activeElement),
+    );
+    assert.equal(await company.inputValue(), draft.company);
+    await applicationMenu.click();
+    await panel.getByRole("button", { name: "สมัครเข้าร่วม" }).click();
+    await panel.waitFor({ state: "hidden" });
+    assert.equal(await applicationMenu.getAttribute("aria-expanded"), "false");
+    assert.equal(new URL(page.url()).pathname, "/apply");
+    assert.equal(await company.inputValue(), draft.company);
     await page.goto(new URL("/does-not-exist", base).href, {
       waitUntil: "networkidle",
     });
@@ -169,10 +189,11 @@ const assert = require("node:assert/strict");
       passed: true,
       validation: true,
       editPreservesValues: true,
-      consent: true,
-      previewExplicit: true,
+      confirmation: true,
+      unsubmittedStatus: true,
       directRoutes: true,
       mobileMenuApplies: true,
+      applicationMenuPreservesDraft: true,
       noApiCalls: true,
       noBrowserStorage: storageEmpty,
       sizes,

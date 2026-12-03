@@ -15,12 +15,14 @@ export default function ContentPanel({
   onClose,
   onNavigate,
   language,
+  brandHref,
 }: {
   activePanel: PanelId | null;
   onOpen: OpenPanel;
   onClose: () => void;
-  onNavigate: Navigate;
+  onNavigate?: Navigate;
   language: Language;
+  brandHref?: string;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -170,7 +172,7 @@ export default function ContentPanel({
               <InterfaceIcon name={languagePanel ? "chevron" : "globe"} />
             </span>
           </button>
-          <Brand className="menu-brand" onClick={onClose} />
+          <Brand className="menu-brand" href={brandHref} onClick={onClose} />
         </div>
       )}
       <button

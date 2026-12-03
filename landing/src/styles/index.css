@@ -8,6 +8,7 @@
 @import "./applications.css" layer(components);
 @import "./buttons.css" layer(components);
 @import "./gallery.css" layer(components);
+@import "./team.css" layer(components);
 
 @theme {
   --color-wine: #4b1828;

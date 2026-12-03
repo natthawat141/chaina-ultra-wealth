@@ -572,15 +572,19 @@
 .directors-grid article {
   min-width: 0;
 }
-.director-portrait {
+.director-portrait,
+.team-portrait {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 4/5;
   background: linear-gradient(145deg, #e9e3d8, #ded5c7);
   overflow: hidden;
+}
+.director-portrait {
+  aspect-ratio: 4/5;
   margin-bottom: 28px;
 }
-.director-portrait::before {
+.director-portrait::before,
+.team-portrait::before {
   content: "";
   position: absolute;
   width: 155%;
@@ -594,7 +598,8 @@
   transform: rotate(-12deg);
   pointer-events: none;
 }
-.director-portrait img {
+.director-portrait img,
+.team-portrait img {
   position: relative;
   display: block;
   width: 100%;
@@ -646,7 +651,7 @@
   color: #7b6165;
 }
 
-.panel:lang(th) {
+.panel:lang(th):not(.navigation-open) {
   max-height: calc(100dvh - 40px);
 }
 .panel:lang(th) h2 {
@@ -684,10 +689,6 @@
     400 18px/1.8 ThaiUI,
     sans-serif;
 }
-.page:lang(th) .navigation-open {
-  max-height: 100dvh;
-}
-
 @media (max-width: 1100px) and (min-width: 761px) {
   .introduction-copy {
     max-width: 760px;

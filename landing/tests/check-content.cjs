@@ -87,9 +87,9 @@ const { chromium } = require("playwright");
     await page.waitForURL("**/apply");
     await page.locator("#fullName").waitFor();
     checks.applicationPageOpens = await page.locator("#fullName").isVisible();
-    checks.mockupExplicit = (
-      await page.locator(".application-mock-note").textContent()
-    ).includes("ไม่มีการส่งหรือบันทึกข้อมูล");
+    checks.applicationCopy = !(
+      await page.locator("main").textContent()
+    ).includes("แบบฟอร์มตัวอย่าง");
     await page.goto(process.env.PREVIEW_URL || "http://127.0.0.1:8765/", {
       waitUntil: "networkidle",
     });

@@ -16,11 +16,11 @@ export default function ApplicationFields({
   onChange: (name: keyof ApplicationDraft, value: string) => void;
 }) {
   return (
-    <div className="application-fields grid gap-10">
+    <div className="application-fields grid gap-8">
       {fieldGroups.map((group) => (
         <fieldset key={group.title} className="application-fieldset">
           <legend className="application-section-title">{group.title}</legend>
-          <div className="grid grid-cols-2 gap-x-7 gap-y-7 max-[600px]:grid-cols-1">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-5 max-[600px]:grid-cols-1">
             {group.fields.map((field) => {
               const optional = "optional" in field && field.optional;
               const hint = "hint" in field ? field.hint : undefined;
@@ -29,7 +29,7 @@ export default function ApplicationFields({
                   <label htmlFor={field.name} className="application-label">
                     {field.label}
                     {optional && (
-                      <span className="ml-2 text-xs font-normal text-wine/55">
+                      <span className="application-hint ml-2 font-normal">
                         ไม่บังคับ
                       </span>
                     )}
@@ -72,7 +72,10 @@ export default function ApplicationFields({
         </fieldset>
       ))}
       <div className="application-introduction">
-        <label htmlFor="introduction" className="application-label">
+        <label
+          htmlFor="introduction"
+          className="application-section-title block"
+        >
           แนะนำธุรกิจและสิ่งที่คุณสนใจ
         </label>
         <p id="introduction-hint" className="application-hint mb-3">

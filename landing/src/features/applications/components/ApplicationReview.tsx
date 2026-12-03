@@ -1,32 +1,31 @@
 import type { ApplicationDraft } from "../model";
 import { applicationFields } from "../model";
-import ApplicationNotice from "./ApplicationNotice";
 
 export default function ApplicationReview({
   data,
-  consent,
+  confirmed,
   error,
-  onConsent,
+  onConfirm,
 }: {
   data: ApplicationDraft;
-  consent: boolean;
+  confirmed: boolean;
   error: boolean;
-  onConsent: (value: boolean) => void;
+  onConfirm: (value: boolean) => void;
 }) {
   return (
     <>
       <h2 className="application-section-title">ตรวจสอบข้อมูลของคุณ</h2>
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-y border-wine/15 py-7 max-[600px]:grid-cols-1">
+      <dl className="application-review-details grid grid-cols-2 gap-x-6 gap-y-5 py-5 max-[600px]:gap-y-4">
         {applicationFields.map((field) => (
           <div key={field.name} className="min-w-0">
-            <dt className="text-xs text-wine/60">{field.label}</dt>
+            <dt className="application-hint">{field.label}</dt>
             <dd className="m-0 mt-2 break-words text-[15px] leading-7">
               {data[field.name] || "ไม่ได้ระบุ"}
             </dd>
           </div>
         ))}
         <div className="col-span-full">
-          <dt className="text-xs text-wine/60">แนะนำธุรกิจและสิ่งที่สนใจ</dt>
+          <dt className="application-hint">แนะนำธุรกิจและสิ่งที่สนใจ</dt>
           <dd className="m-0 mt-2 whitespace-pre-wrap break-words text-[15px] leading-7">
             {data.introduction}
           </dd>
@@ -35,35 +34,25 @@ export default function ApplicationReview({
       <div className="mt-7">
         <label
           className="flex cursor-pointer items-start gap-3 text-sm leading-7"
-          htmlFor="application-consent"
+          htmlFor="application-confirmation"
         >
           <input
-            id="application-consent"
+            id="application-confirmation"
             type="checkbox"
-            checked={consent}
-            onChange={(event) => onConsent(event.target.checked)}
+            checked={confirmed}
+            onChange={(event) => onConfirm(event.target.checked)}
             className="mt-1.5 size-5 shrink-0 accent-wine"
             aria-invalid={error}
-            aria-describedby={`consent-description${error ? " consent-error" : ""}`}
+            aria-describedby={error ? "confirmation-error" : undefined}
           />
-          <span>
-            ยินยอมให้ทีมผู้จัดใช้ข้อมูลเพื่อประสานงานการสมัครและติดต่อกลับเกี่ยวกับหลักสูตร
-          </span>
+          <span>ฉันตรวจสอบแล้วว่าข้อมูลข้างต้นถูกต้อง</span>
         </label>
-        <p id="consent-description" className="application-hint ml-8 mt-2">
-          ข้อความความยินยอมนี้เป็นตัวอย่างสำหรับตรวจแบบฟอร์ม
-          ยังไม่มีการเก็บหรือส่งข้อมูล
-        </p>
         {error && (
-          <ApplicationNotice
-            id="consent-error"
-            variant="error"
-            title="โปรดยืนยันก่อนดำเนินการ"
-            className="mt-5"
-          >
-            กรุณาทำเครื่องหมายเพื่อทดลองขั้นตอนถัดไป
-          </ApplicationNotice>
+          <p id="confirmation-error" className="application-error" role="alert">
+            กรุณาทำเครื่องหมายเพื่อยืนยันว่าข้อมูลถูกต้อง
+          </p>
         )}
+        <p className="application-hint">ขั้นตอนนี้จะยังไม่ส่งใบสมัคร</p>
       </div>
     </>
   );
